@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:16
+    ports:
+      - "15434:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: linkedin_posts_db
+    volumes:
+      - linkedin_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      retries: 10
+
+  api:
+    build: .
+    ports:
+      - "8002:8000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/linkedin_posts_db
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  linkedin_pgdata:

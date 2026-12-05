@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PostForge AI — LangGraph + PostgreSQL</title>
+  <style>
+    :root {
+      --bg: #08090b; --surface: #111318; --surface-2: #181b22;
+      --border: #262b36; --text: #f3f4f6; --muted: #9ca3af;
+      --accent: #38bdf8; --success: #10b981; --danger: #f43f5e; --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top right, #102033 0%, var(--bg) 45%);
+      color: var(--text); font-family: system-ui, -apple-system, sans-serif; min-height: 100vh; padding: 2rem 1.25rem;
+    }
+    .shell { max-width: 860px; margin: 0 auto; }
+    .eyebrow { font-family: monospace; font-size: 0.78rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.35rem; }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); margin-bottom: 0.4rem; }
+    .lede { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.25rem; }
+    input, textarea {
+      width: 100%; background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 0.75rem 0.9rem; border-radius: 10px; font-size: 0.94rem; font-family: inherit; outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    textarea { min-height: 130px; line-height: 1.55; resize: vertical; margin-top: 0.6rem; }
+    .row { display: flex; gap: 0.6rem; margin-top: 0.85rem; flex-wrap: wrap; }
+    .btn {
+      padding: 0.65rem 1.15rem; border: none; border-radius: 8px; background: var(--accent);
+      color: #08090b; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-save { background: var(--success); color: #08090b; }
+    .btn-del { background: transparent; color: var(--danger); border: 1px solid rgba(244, 63, 94, 0.4); }
+    .badge { padding: 0.25rem 0.7rem; border-radius: 999px; font-family: monospace; font-size: 0.75rem; background: var(--surface-2); color: var(--muted); }
+    .badge.ok { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+    .badge.warn { background: rgba(245, 158, 11, 0.15); color: var(--warn); }
+    .saved-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem; margin-bottom: 0.9rem; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <p class="eyebrow">LangGraph • FastAPI • PostgreSQL CRUD</p>
+    <h1>LinkedIn Post Generator Studio</h1>
+    <p class="lede">Generate researched LinkedIn posts with LangGraph, then edit, copy, or delete saved drafts in PostgreSQL.</p>
+
+    <section class="panel">
+      <form id="genForm">
+        <input id="topic" type="text" required placeholder="Enter topic (e.g., Deploying Dockerized FastAPI + PostgreSQL on Render)">
+        <div class="row">
+          <button type="submit" class="btn" id="genBtn">Generate &amp; Save to PostgreSQL</button>
+          <span class="badge" id="statusBadge" style="align-self: center;">Ready</span>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="card-top" style="margin-bottom: 1rem;">
+        <h2 style="font-size: 1.1rem;">Saved Posts in PostgreSQL</h2>
+        <button type="button" class="btn btn-ghost" id="refreshBtn">Refresh</button>
+      </div>
+      <div id="postsList"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
