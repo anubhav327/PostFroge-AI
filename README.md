@@ -3,7 +3,7 @@
 A full-stack, stateful multi-agent AI application that researches live web trends, drafts high-engagement LinkedIn posts, runs an iterative LLM quality-assurance loop until approved, and persists all generated drafts in PostgreSQL with full CRUD management.
 
 **Live Application:** `https://postfrogeai.onrender.com`  
-**Interactive API Docs (Swagger):** `https://onrender.com`
+**Interactive API Docs (Swagger):** `https://postfrogeai.onrender.com/docs`
 
 ---
 
